@@ -7,7 +7,7 @@ description: >
   probabilities. Use when building, reviewing, or debugging code that calls TypeSafe; when writing
   its questions or state; when replacing an LLM prompt-and-parse step, keyword matching, or a
   brittle heuristic with a typed question; or when brainstorming where programmable common sense
-  fits in an app.
+  fits in an app. Also use for Jev-powered Exa Decisions on web search results.
 ---
 
 # Build with TypeSafe
@@ -21,6 +21,38 @@ typed data with calibrated probabilities, for your code to use.
 The rest of this skill is guidance: patterns that tend to produce reliable integrations. None of it
 is absolute. Models change, applications differ, and edge cases exist. When a situation calls for
 something else, test the alternative and use your judgment.
+
+## Exa Decisions through the treg MCP
+
+For typed judgments about one public subject, [Exa Decisions](https://exa.ai/docs/search/decisions)
+searches the web and runs Jev over the retrieved highlights in the same request. Use the
+provider-specific `exa.web.search` endpoint through `treg.call`:
+
+```js
+const response = await tools.treg.call({
+  endpoint_id: "exa.web.search",
+  body: {
+    query: "Mailgun official transactional email API documentation",
+    numResults: 3,
+    contents: { highlights: true },
+    decisions: {
+      decisionPrompt: "Evaluate Mailgun at mailgun.com.",
+      questions: {
+        has_email_api: {
+          type: "noul",
+          instructions: "Does Mailgun document an API for sending transactional email?",
+        },
+      },
+    },
+  },
+});
+```
+
+On success, read `response.body.decisions.answers` and keep `response.body.results` as sources.
+Questions can be `noul`, `choice`, or `score`; a `refusal` means the answer is unsettled.
+The raw `body` forwards `decisions` even if the treg catalog omits it. The existing Exa MCP
+`web_search_exa` tool has no `decisions` input. For judgments about each result separately,
+retrieve the results and send the selected evidence to Jev directly.
 
 ## Judgments from Jev, decisions in code
 
