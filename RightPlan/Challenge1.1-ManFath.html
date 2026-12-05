@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing the right mobile plan | ManFath</title>
+<style>
+@font-face {
+  font-family: "ManFath Digits";
+  src: url("assets/fonts/thmanyahsans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "ManFath Text";
+  src: url("assets/fonts/Arsenica-Arabic-Antiqua-Demibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  --canvas: #fafbf9;
+  --ink: #172421;
+  --accent: #173f39;
+  --hover: #275c51;
+  --muted: #59645f;
+  --border: #d5dcd7;
+  --soft: #e6eee8;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 600 1.0625rem/1.65 "ManFath Digits", "ManFath Text";
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+::selection { background: #cce2d8; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:is(a, summary):hover { color: var(--hover); }
+:focus-visible { outline: 3px solid #276c60; outline-offset: 4px; }
+
+.wrap {
+  max-inline-size: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 40px);
+}
+.masthead { border-block-end: 1px solid var(--border); }
+.masthead .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 20px;
+}
+.masthead img { display: block; inline-size: 116px; block-size: auto; }
+.eyebrow { color: var(--muted); font-size: .9rem; }
+.hero { padding-block: clamp(32px, 6vw, 72px) 32px; }
+h1, h2, h3 { font-weight: 600; }
+h1 { margin: 0; max-inline-size: 19ch; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.12; }
+h2 { margin: 0; font-size: clamp(1.65rem, 3.4vw, 2.35rem); line-height: 1.25; }
+h3 { margin: 0 0 8px; font-size: 1.125rem; }
+p { margin: 12px 0 0; }
+.hero p { max-inline-size: 62ch; font-size: 1.2rem; }
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 48px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+.step { color: var(--hover); }
+
+section {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.5fr);
+  gap: 16px 32px;
+  margin-block-start: 28px;
+  padding-block-start: 28px;
+  border-block-start: 1px solid var(--border);
+  scroll-margin-block-start: 20px;
+}
+.section-copy { max-inline-size: 740px; min-inline-size: 0; }
+.section-copy > :first-child { margin-block-start: 0; }
+.disclosures { margin-block-start: 16px; }
+details { border-block-end: 1px solid var(--border); }
+details:first-of-type { border-block-start: 1px solid var(--border); }
+summary { min-block-size: 44px; padding: 9px 8px; cursor: pointer; color: var(--accent); }
+summary::marker { color: var(--hover); }
+details[open] > summary { background: var(--soft); }
+.detail-copy { padding: 0 8px 14px 20px; }
+ul { padding-inline-start: 22px; }
+li + li { margin-block-start: 7px; }
+footer { padding-block: 24px 40px; color: var(--muted); font-size: .95rem; }
+footer p { border-block-start: 1px solid var(--border); padding-block-start: 16px; }
+
+@media (max-width: 767px) {
+  .masthead img { inline-size: 96px; }
+  nav, section { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  nav { display: none; }
+  .hero { padding-block: 20px 0; }
+  details::details-content { content-visibility: visible; }
+  details { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <img src="assets/logos/manfath-logo.png" width="1024" height="300" alt="ManFath">
+    <span class="eyebrow">Challenge 1.1 · Proposed Saudi mobile pilot</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Choosing the right mobile plan</h1>
+    <p>How much mobile data should you pay for if you've never had your own line? We propose a solution for first-time buyers and people switching plans. Customers answer one set of questions and see a recommendation</p>
+  </div>
+
+  <nav aria-label="How it works">
+    <a href="#engine"><span class="step">01</span> The engine (System One)</a>
+    <a href="#panel-A"><span class="step">02</span> Build customer profiles</a>
+    <a href="#panel-B"><span class="step">03</span> Pick the top-ranked plan</a>
+  </nav>
+
+  <section id="engine" aria-labelledby="engine-title">
+    <h2 id="engine-title">The engine (System One)</h2>
+    <div class="section-copy">
+      <p>TypeSafe's System One answers focused questions. A <em>Noul</em> estimates the probability that a statement is true. A <em>Choice</em> picks from a list and gives a probability for each option.</p>
+      <p>System One interprets how customers describe their habits and evaluates verified plans, even when customers bring usage records. We calculate costs from official provider terms and uses the engine's answers to decide what to show.</p>
+    </div>
+  </section>
+
+  <section id="panel-A" aria-labelledby="profile-title">
+    <h2 id="profile-title">Build customer profiles</h2>
+    <div class="section-copy">
+      <p>To build customer profiles, we ask about budget, must-haves, expected use, coverage locations, and Wi-Fi access. First-line buyers can describe their routine in their own words. Switchers can add recent data use and the period it covers.</p>
+      <div class="disclosures">
+        <details>
+          <summary>How System One reads usage habits</summary>
+          <div class="detail-copy">
+            <p>Send three separate Noul questions in one request:</p>
+            <ul>
+              <li>Does the customer regularly stream video on mobile data? Include it when the description supports it.</li>
+              <li>Do they regularly use a hotspot? Include it when the description supports it.</li>
+              <li>Has something changed that makes recent usage less representative? Keep measured usage as the starting point and widen the range if needed.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>How System One identifies priorities</summary>
+          <div class="detail-copy">
+            <p>In the same request, use Choice to ask what matters most: lower regular cost, fewer top-ups, or flexibility to switch. Pair it with a Noul that checks whether the description supports any of those priorities. Leave the preference unset if the probabilities don't support it.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-B" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">Pick the top-ranked plan</h2>
+    <div class="section-copy">
+      <p>We build a dated shortlist from STC, Mobily, Zain, and participating virtual operators. Verify eligibility, features, and prices against official terms. Drop expired or unverified offers and plans that miss a must-have.</p>
+      <p>Calculate each scenario's cost with VAT over the same period before sending it to System One. Account for top-ups, app-specific limits, upfront fees, and prices after promotions.</p>
+      <div class="disclosures">
+        <details>
+          <summary>How System One ranks plans</summary>
+          <div class="detail-copy">
+            <p>Send the profile and verified shortlist in one request. Rank plans by their Choice probabilities, both overall and for each usage scenario. Use a companion Noul to check whether there is enough evidence to recommend any plan, and a Noul per plan to check whether the evidence supports it.</p>
+            <p>Use held-out examples to set thresholds for the fit answers and the selected option's probability. Check each pick against the scenario's budget and data needs.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="disclosures">
+        <h3>The decision answers</h3>
+        <details>
+          <summary>Recommended Plan</summary>
+          <div class="detail-copy">
+            <p>Recommend a plan when it ranks first across scenarios, the evidence supports the fit, and coverage is known. Explain why it fits, show estimated spend, and link to the provider with the verification date. Include one alternative if useful and say when it becomes cheaper.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Comparison</summary>
+          <div class="detail-copy">
+            <p>Compare the plans when the best choice depends on data use or when coverage is unknown. Explain when each plan fits.</p>
+          </div>
+        </details>
+        <details>
+          <summary>No plan fits</summary>
+          <div class="detail-copy">
+            <p>Explain what ruled out a match.</p>
+          </div>
+        </details>
+      </div>
+      <p>If System One is unavailable, tell the customer that recommendations are temporarily unavailable.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>TypeSafe references: <a href="https://docs.typesafe.ai/primitives.md">Question types</a>, <a href="https://docs.typesafe.ai/patterns/companion-noul.md">companion Noul</a>, and <a href="https://docs.typesafe.ai/model-jaggedness.md">model limitations</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
